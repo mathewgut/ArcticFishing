@@ -9,6 +9,7 @@ TagManager:
   - Mountable
   - Fishing
   - Equipment
+  - FishingBoundary
   layers:
   - Default
   - TransparentFX

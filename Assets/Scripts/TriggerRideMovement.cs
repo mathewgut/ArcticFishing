@@ -105,7 +105,7 @@ public class TriggerRideMovement : MonoBehaviour
     void HandleMove ()
     {
         RaycastHit hit;
-        Vector3 rayDirection = new Vector3(Player.transform.position.x, -1f, Player.transform.position.z); 
+        Vector3 rayDirection = new Vector3(MountableObject.transform.position.x, -1f, MountableObject.transform.position.z); 
 
         Rigidbody rb = MountableObject.GetComponent<Rigidbody>();
         //Debug.Log(MountableObject.transform.forward);
