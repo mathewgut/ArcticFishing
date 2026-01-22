@@ -68,7 +68,6 @@ public class FishingInteract : MonoBehaviour
                     isLooking = false;
                     InteractText.enabled = false;
                 }
-
             }
 
 
