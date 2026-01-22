@@ -31,11 +31,9 @@ public class PlayerPickup : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.E))
         {
-            Debug.Log("keydown");
             if (isHeld)
             {
                 Rigidbody rb = heldObject.GetComponent<Rigidbody>();
-                Debug.Log("dropped");
                 isHeld = false;
                 heldObject.transform.SetParent(null, true);
                 //heldObject.transform.rotation = Quaternion.Euler(-50, 0, -90);

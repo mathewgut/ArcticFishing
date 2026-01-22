@@ -225,8 +225,9 @@ MonoBehaviour:
   PlayerController: {fileID: 1095860583}
   KeyContainer: {fileID: 1368595581}
   speed: 25
-  steerSpeed: 20
+  steerSpeed: 45
   isMounted: 0
+  maxMagnitude: 20
 --- !u!65 &32780764
 BoxCollider:
   m_ObjectHideFlags: 0
