@@ -29,7 +29,7 @@ public class TriggerRideMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(inArea && Input.GetKeyDown(KeyCode.F) )
+        if (inArea && Input.GetKeyDown(KeyCode.F))
         {
             if (isMounted)
             {
@@ -64,7 +64,7 @@ public class TriggerRideMovement : MonoBehaviour
             }
         }
 
-        if(!isMounted && KeyContainer.activeSelf == true)
+        if (!isMounted && KeyContainer.activeSelf == true)
         {
             KeyContainer.transform.LookAt(Camera.main.transform.position);
         }
@@ -79,7 +79,6 @@ public class TriggerRideMovement : MonoBehaviour
 
         HandleMove();
     }
-
 
     private void OnTriggerEnter(Collider other)
     { 
@@ -105,6 +104,8 @@ public class TriggerRideMovement : MonoBehaviour
     void HandleMove ()
     {
         RaycastHit hit;
+        Vector3 rayDirection = new Vector3(Player.transform.position.x, -1f, Player.transform.position.z); 
+
         Rigidbody rb = MountableObject.GetComponent<Rigidbody>();
         //Debug.Log(MountableObject.transform.forward);
 
@@ -114,29 +115,25 @@ public class TriggerRideMovement : MonoBehaviour
 
         if (isMounted)
         {
-            // fowards backwards if not on ground, (i.e ray hits nothing within 2m opposite of the player), dont move <--- this doesnt work bc of x and z, fix l8r
+            // fowards backwards if not on ground, (i.e ray hits nothing within 2m opposite of the player), dont move
 
             if (Input.GetKey(KeyCode.W) && Input.GetKey(KeyCode.S))
             {
                 return;
             }
-            else if (Input.GetKey(KeyCode.W) && Physics.Raycast(MountableObject.transform.position, Vector3.down, out hit, 2f))
+            else if (Input.GetKey(KeyCode.W) && Physics.Raycast(MountableObject.transform.position, rayDirection, out hit, 2f))
             {
                 rb.AddForce(MountableObject.transform.forward * speed);
-                Debug.DrawRay(MountableObject.transform.position, -1 * Player.transform.position, Color.red);
+                Debug.DrawRay(MountableObject.transform.position, rayDirection, Color.red);
             }
-            else if (Input.GetKey(KeyCode.S) && Physics.Raycast(MountableObject.transform.position, -1 * Player.transform.position, out hit, 2f))
+            else if (Input.GetKey(KeyCode.S) && Physics.Raycast(MountableObject.transform.position, rayDirection, out hit, 2f))
             {
                 rb.AddForce((MountableObject.transform.forward * -1f) * speed);
-                Debug.DrawRay(MountableObject.transform.position, -1 * Player.transform.position, Color.red);
-            }
-
+                Debug.DrawRay(MountableObject.transform.position, rayDirection, Color.red);
             
-
 
             // steering
             // if velocity is negative (moving backwards), flip steering controls
-
 
             float velocityDirection = Vector3.Dot(rb.linearVelocity, MountableObject.transform.forward);
 
@@ -152,8 +149,7 @@ public class TriggerRideMovement : MonoBehaviour
                 float steeringDirection = velocityDirection > 0 ? 1f : -1f;
                 MountableObject.transform.Rotate(Vector3.up * steerForce * steerSpeed * steeringDirection * Time.deltaTime);
             }
-        }
-
+        
 
         if (rb.linearVelocity.magnitude > maxMagnitude) {
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxMagnitude);
