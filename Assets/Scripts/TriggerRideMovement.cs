@@ -29,7 +29,7 @@ public class TriggerRideMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (inArea && Input.GetKeyDown(KeyCode.F))
+        if(inArea && Input.GetKeyDown(KeyCode.F) )
         {
             if (isMounted)
             {
@@ -64,7 +64,7 @@ public class TriggerRideMovement : MonoBehaviour
             }
         }
 
-        if (!isMounted && KeyContainer.activeSelf == true)
+        if(!isMounted && KeyContainer.activeSelf == true)
         {
             KeyContainer.transform.LookAt(Camera.main.transform.position);
         }
@@ -79,6 +79,7 @@ public class TriggerRideMovement : MonoBehaviour
 
         HandleMove();
     }
+
 
     private void OnTriggerEnter(Collider other)
     { 
@@ -130,10 +131,13 @@ public class TriggerRideMovement : MonoBehaviour
             {
                 rb.AddForce((MountableObject.transform.forward * -1f) * speed);
                 Debug.DrawRay(MountableObject.transform.position, rayDirection, Color.red);
-            
+            }
+
+
 
             // steering
             // if velocity is negative (moving backwards), flip steering controls
+
 
             float velocityDirection = Vector3.Dot(rb.linearVelocity, MountableObject.transform.forward);
 
@@ -149,7 +153,8 @@ public class TriggerRideMovement : MonoBehaviour
                 float steeringDirection = velocityDirection > 0 ? 1f : -1f;
                 MountableObject.transform.Rotate(Vector3.up * steerForce * steerSpeed * steeringDirection * Time.deltaTime);
             }
-        
+        }
+
 
         if (rb.linearVelocity.magnitude > maxMagnitude) {
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxMagnitude);
