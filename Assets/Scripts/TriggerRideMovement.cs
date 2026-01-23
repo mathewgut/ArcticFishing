@@ -112,7 +112,7 @@ public class TriggerRideMovement : MonoBehaviour
 
         //Debug.Log(rb.linearVelocity.magnitude);
 
-        Debug.Log(rb.linearVelocity.magnitude);
+       
 
         if (isMounted)
         {

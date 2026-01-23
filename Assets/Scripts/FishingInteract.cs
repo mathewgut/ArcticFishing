@@ -10,14 +10,18 @@ public class FishingInteract : MonoBehaviour
     public FirstPersonController playerController;
     public GameObject Lure;
     public GameObject FishingBoundary;
+    public FishLuring Luring;
 
     public bool isLooking;
     public bool isFishing;
     RaycastHit hit;
+    public RaycastHit fishingHit;
+
+    float elapsedTime;
+    public float interpolationRate = 0.5f;
+    float lureYPos; // we track the initial y position bc we effectively only want the lure to move in 2d
 
     int tick = 0;
-    float lureYPos; // we track the 
-
     Camera MainCamera;
 
 
@@ -32,48 +36,54 @@ public class FishingInteract : MonoBehaviour
     void Update()
     {
         tick += 1;
-
         Vector3 camForward = MainCamera.transform.TransformDirection(Vector3.forward);
 
         // optimization measure
         if (tick % 3 == 0) {
+            if (Luring.isCaught)
+            {
+                Lure.SetActive(false);
+                Luring.isCaught = true;
+                InteractText.text = "You caught a fish! \n Press F to exit";
+                return;
+            }
 
             if (Vector3.Distance(MainCamera.transform.position, FishSpot.transform.position) <= 8.5f) {
-
-                if (!HasFishingRod())
-                {
-                    isLooking = false;
-                    InteractText.text = "You need a fishing rod to fish";
-                    InteractText.enabled = true;
-                }
-
                 
                 if (Physics.Raycast(Camera.main.transform.position, camForward, out hit, 20f) && hit.transform.CompareTag("FishingBoundary")) { 
-                    print("looking");
                     Debug.DrawRay(MainCamera.transform.position, hit.point);
 
-                    if (!isFishing)
+                    if (!HasFishingRod())
                     {
+                        isLooking = false;
+                        InteractText.text = "You need a fishing rod to fish";
+                        InteractText.enabled = true;
+                    }
+                    else if (!isFishing && !Luring.isCaught) {
                         InteractText.text = "Click to fish";
                     }
+                    else if (Luring.isCaught)
+                    {
+                        InteractText.text = "You caught a fish! \n Press F to exit";
+                    }
 
-                    isLooking = true;
+                        isLooking = true;
                     InteractText.enabled = true;
                 }
-                
 
                 else
                 {
                     isFishing = false;
                     isLooking = false;
                     InteractText.enabled = false;
+                    playerController.playerCanMove = true;
+                    Lure.SetActive(false);
                 }
             }
 
-
             else
             {
-                isFishing = false;
+                isFishing = false; 
                 isLooking = false;
                 InteractText.enabled = false;
             }
@@ -89,11 +99,11 @@ public class FishingInteract : MonoBehaviour
             playerController.playerCanMove = true;
             isFishing = false;
             Lure.SetActive(false);
+            Luring.isCaught = false;
         }
-        else if (isFishing) {
+        else if (isFishing && !Luring.isCaught) {
             Fishing();
         }
-
 
     }
     
@@ -105,7 +115,6 @@ public class FishingInteract : MonoBehaviour
 
     void Fishing()
     {
-        RaycastHit fishingHit;
 
         if (HasFishingRod())
         {
@@ -122,18 +131,41 @@ public class FishingInteract : MonoBehaviour
 
         if (isFishing)
         {
+
             Lure.SetActive(true);
             if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out fishingHit) && hit.transform.CompareTag("FishingBoundary"))
             {
-                Lure.transform.position = new Vector3(
+                elapsedTime += Time.deltaTime;
+                float completionPercent = elapsedTime / interpolationRate;
+
+                Vector3 newLurePos = new Vector3(
                     fishingHit.point.x,
                     lureYPos,
                     fishingHit.point.z
                     );
+
+                Lure.transform.position = Vector3.Lerp(
+                    Lure.transform.position,
+                    newLurePos,
+                    interpolationRate * Time.deltaTime
+                );
+
+                Lure.transform.LookAt(newLurePos);
             }
+            else
+            {
+                isFishing = false;
+                playerController.playerCanMove = true;
+            }
+
             Debug.DrawRay(MainCamera.transform.position, Camera.main.transform.forward, Color.green);
         }
     }
-
+    void ExitFishing()
+    {
+        isFishing = false;
+        playerController.playerCanMove = true;
+        Lure.SetActive(false);
+    }
 
 }
