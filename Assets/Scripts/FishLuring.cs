@@ -54,6 +54,8 @@ public class FishLuring : MonoBehaviour
         {
             CheckPosChange();
 
+
+
             if (fishing.isFishing && targetLureSpeed == -1 && targetLureTime == -1)
             {
                 SetLureRequirements();
