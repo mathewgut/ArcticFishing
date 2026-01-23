@@ -5,8 +5,12 @@ public class FishLuring : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public GameObject Lure;
+    public GameObject FishShadow;
     public float positionChange = 0;
     public FishingInteract fishing;
+
+    Color fishShadowColor;
+    float fishShadowAlpha;
 
     public float minLureSpeed = 0.3f;
     public float maxLureSpeed = 1.8f;
@@ -38,6 +42,10 @@ public class FishLuring : MonoBehaviour
         maxLureTime = 8f;
         minLureTime = 3f;
 
+        fishShadowColor = FishShadow.GetComponent<MeshRenderer>().material.color;
+
+        fishShadowAlpha = 0f;
+
     }
 
     // Update is called once per frame
@@ -53,8 +61,6 @@ public class FishLuring : MonoBehaviour
         if (tick % 4 == 0)
         {
             CheckPosChange();
-
-
 
             if (fishing.isFishing && targetLureSpeed == -1 && targetLureTime == -1)
             {
@@ -103,7 +109,10 @@ public class FishLuring : MonoBehaviour
     // check if within lure time and increment target time if in tolerance range
     void CheckWithinTarget()
     {
-        if(withinTargetTime >= targetLureTime)
+        fishShadowAlpha = withinTargetStartTime == -1 && withinTargetTime == -1 ? 0f : withinTargetTime / targetLureTime;
+        Debug.Log("Alpha" + fishShadowAlpha);
+
+        if (withinTargetTime >= targetLureTime)
         {
             isCaught = true;
         }
@@ -116,11 +125,18 @@ public class FishLuring : MonoBehaviour
                 withinTargetStartTime = Time.time;
                 withinTargetTime = 0f;
             }
+
             else
             {
                 withinTargetTime = Time.time - withinTargetStartTime;
             }
 
+            FishShadow.GetComponent<MeshRenderer>().material.color = new Color(
+                    fishShadowColor.r, 
+                    fishShadowColor.g, 
+                    fishShadowColor.b, 
+                    fishShadowAlpha
+            );
         }
         else
         {

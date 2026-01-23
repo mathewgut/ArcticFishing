@@ -151,6 +151,19 @@ public class FishingInteract : MonoBehaviour
                 );
 
                 Lure.transform.LookAt(newLurePos);
+
+                Vector3 newShadowPos = new Vector3(
+                    fishingHit.point.x,
+                    lureYPos,
+                    fishingHit.point.z
+                    );
+
+                Luring.FishShadow.transform.position = Vector3.Lerp(
+                    Luring.FishShadow.transform.position,
+                    newShadowPos,
+                    (interpolationRate + 0.5f) * Time.deltaTime
+                );
+
             }
             else
             {
