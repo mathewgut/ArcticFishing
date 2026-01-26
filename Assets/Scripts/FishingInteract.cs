@@ -12,10 +12,11 @@ public class FishingInteract : MonoBehaviour
     public GameObject FishingBoundary;
     public FishLuring Luring;
 
+    public float triggerRange;
+
     public bool isLooking;
     public bool isFishing;
-    RaycastHit hit;
-    public RaycastHit fishingHit;
+    public RaycastHit hit;
 
     float elapsedTime;
     public float interpolationRate = 0.5f;
@@ -48,10 +49,13 @@ public class FishingInteract : MonoBehaviour
                 return;
             }
 
-            if (Vector3.Distance(MainCamera.transform.position, FishSpot.transform.position) <= 8.5f) {
-                
-                if (Physics.Raycast(Camera.main.transform.position, camForward, out hit, 20f) && hit.transform.CompareTag("FishingBoundary")) { 
-                    Debug.DrawRay(MainCamera.transform.position, hit.point);
+            if (Vector3.Distance(MainCamera.transform.position, FishSpot.transform.position) <= triggerRange) {
+                Debug.Log("close");
+
+                Debug.DrawRay(MainCamera.transform.position, MainCamera.transform.forward);
+
+                if (Physics.Raycast(Camera.main.transform.position, camForward, out hit, 50f) && hit.transform.CompareTag("FishingBoundary")) {
+                    //Debug.Log("hit boundary");
 
                     if (!HasFishingRod())
                     {
@@ -66,8 +70,7 @@ public class FishingInteract : MonoBehaviour
                     {
                         InteractText.text = "You caught a fish! \n Press F to exit";
                     }
-
-                        isLooking = true;
+                    isLooking = true;
                     InteractText.enabled = true;
                 }
 
@@ -133,15 +136,15 @@ public class FishingInteract : MonoBehaviour
         {
 
             Lure.SetActive(true);
-            if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out fishingHit) && hit.transform.CompareTag("FishingBoundary"))
+            if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit) && hit.transform.CompareTag("FishingBoundary"))
             {
                 elapsedTime += Time.deltaTime;
                 float completionPercent = elapsedTime / interpolationRate;
 
                 Vector3 newLurePos = new Vector3(
-                    fishingHit.point.x,
+                    hit.point.x,
                     lureYPos,
-                    fishingHit.point.z
+                    hit.point.z
                     );
 
                 Lure.transform.position = Vector3.Lerp(
@@ -152,6 +155,7 @@ public class FishingInteract : MonoBehaviour
 
                 Lure.transform.LookAt(newLurePos);
 
+                /*
                 Vector3 newShadowPos = new Vector3(
                     fishingHit.point.x,
                     lureYPos,
@@ -163,6 +167,7 @@ public class FishingInteract : MonoBehaviour
                     newShadowPos,
                     (interpolationRate + 0.5f) * Time.deltaTime
                 );
+                */
 
             }
             else

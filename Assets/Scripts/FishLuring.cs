@@ -89,7 +89,7 @@ public class FishLuring : MonoBehaviour
     {
         if (fishing.isFishing) {
             Debug.Log(positionChange);
-            float distance = Vector3.Distance(fishing.fishingHit.point, Lure.transform.position);
+            float distance = Vector3.Distance(Lure.transform.position, fishing.hit.point);
             positionChange = distance;
         }
         else

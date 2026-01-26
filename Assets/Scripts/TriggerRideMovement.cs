@@ -108,7 +108,7 @@ public class TriggerRideMovement : MonoBehaviour
         Vector3 rayDirection = new Vector3(MountableObject.transform.position.x, -1f, MountableObject.transform.position.z); 
 
         Rigidbody rb = MountableObject.GetComponent<Rigidbody>();
-        //Debug.Log(MountableObject.transform.forward);
+        Debug.DrawRay(MountableObject.transform.position, rayDirection, Color.red);
 
         //Debug.Log(rb.linearVelocity.magnitude);
 
@@ -122,7 +122,7 @@ public class TriggerRideMovement : MonoBehaviour
             {
                 return;
             }
-            else if (Input.GetKey(KeyCode.W) && Physics.Raycast(MountableObject.transform.position, rayDirection, out hit, 2f))
+            else if (Input.GetKey(KeyCode.W) && Physics.Raycast(MountableObject.transform.position, Vector3.down, out hit, 2f))
             {
                 rb.AddForce(MountableObject.transform.forward * speed);
                 Debug.DrawRay(MountableObject.transform.position, rayDirection, Color.red);
@@ -137,8 +137,6 @@ public class TriggerRideMovement : MonoBehaviour
 
             // steering
             // if velocity is negative (moving backwards), flip steering controls
-
-
             float velocityDirection = Vector3.Dot(rb.linearVelocity, MountableObject.transform.forward);
 
             // increments the steering depending how long the user is holding down the button
